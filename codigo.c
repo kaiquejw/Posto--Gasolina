@@ -60,7 +60,10 @@ int main(void) {
         if (fila < tFila && fila < MAX_CARROS) {
           fun_incre(&fila);
           flush_in();
-
+             if (cont >= MAX_CARROS) {
+    printf("\n⚠️ Limite máximo de carros atingido.\n");
+    break;
+}
           printf("\nDigite o modelo do carro:\n ");
           fgets(carros[cont].modelo, 30, stdin);
 
@@ -74,7 +77,7 @@ int main(void) {
                  carros[cont].modelo, carros[cont].cor, carros[cont].placa);
 
           cont++;
-          printf("\nCarro adicionado\n");
+          printf("\n✅ Carro adicionado com sucesso!\n");
 
         } else {
           printf("\nFila cheia\n");
@@ -192,7 +195,7 @@ int fun_invalidos(float prEta, float prGas, float prAdit, float tFila) {
 
 int fun_escreva(void) {
   int opcao;
-  printf("\nPrograma para melhor experiência dos clientes do posto de gasolina\n");
+printf("\nPrograma para melhorar a experiência dos clientes do posto de gasolina\n");
   printf("------------------------------------------------------------------\n");
   printf("1 - Adicionar um carro na fila\n");
   printf("2 - Abastecimento\n");
